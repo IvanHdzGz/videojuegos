@@ -13,6 +13,7 @@ import jakarta.persistence.Id;
  *
  * @author Iván
  */
+@Entity
 public class Videojuego {
 
     @Id
