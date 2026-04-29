@@ -13,12 +13,16 @@ import org.springframework.data.jpa.repository.Query;
  *
  * @author Iván
  */
-public interface VideojuegoRepository extends JpaRepository <Videojuego, Integer> {
-    
+public interface VideojuegoRepository extends JpaRepository<Videojuego, Integer> {
+
     /**
      * Retorna la lista de videojuegos ordenados por nombre
-     * @return 
+     *
+     * @return
      */
     @Query("Select v from Videojuego v order by v.nombre")
     List<Videojuego> buscarTodos();
-}   
+
+    @Query("from Videojuego v where v.distribuidor.id = ?1 order by v.nombre")
+    List<Videojuego> buscarPorDistribuidor(int distribuidorId);
+}

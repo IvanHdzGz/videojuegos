@@ -27,7 +27,23 @@ public class ListadoController {
     @RequestMapping("/")
     public String listarVideojuegos(Model model) {
         List<Videojuego> destacados = videojuegoService.buscarDestacados();
+
         model.addAttribute("videojuegos", destacados);
+
+        return "listado.html";
+    }
+
+    /**
+     * Retorna una lista de elementos según el distribuidor
+     *
+     * @param distribuidorId
+     * @param model
+     * @return
+     */
+    @RequestMapping("/videojuegosPorDistribuidor")
+    public String listarVideojuegosPorDistribuidor(int distribuidorId, Model model) {
+        List<Videojuego> juegos = videojuegoService.buscarPorDistribuidor(distribuidorId);
+        model.addAttribute("videojuegos", juegos);
         return "listado.html";
     }
 }
