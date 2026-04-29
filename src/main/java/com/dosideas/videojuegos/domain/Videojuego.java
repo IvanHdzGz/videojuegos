@@ -16,9 +16,10 @@ import jakarta.persistence.ManyToOne;
  */
 @Entity
 public class Videojuego {
+
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private int id;    
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
     private String nombre;
     private String descripcion;
     private String imagenUrl;
@@ -63,5 +64,5 @@ public class Videojuego {
 
     public void setDistribuidor(Distribuidor distribuidor) {
         this.distribuidor = distribuidor;
-    }   
+    }
 }
